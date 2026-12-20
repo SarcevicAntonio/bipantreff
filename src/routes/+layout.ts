@@ -1,4 +1,4 @@
-import { fromZonedTime } from 'date-fns-tz';
+import { TZDate } from '@date-fns/tz';
 import { TIMEZONE } from '$lib/dates';
 import termine from '../../termine.txt?raw';
 export const prerender = true;
@@ -12,9 +12,9 @@ export const load = () => {
 			.map((date) => date.trim())
 			.filter(isTruthy)
 			.map((date) => {
-				const start = fromZonedTime(`${date}T19:00:00`, TIMEZONE);
+				const start = new TZDate(`${date} 19:00`, TIMEZONE);
 				if (isNaN(start.valueOf())) return undefined;
-				const end = fromZonedTime(`${date}T22:00:00`, TIMEZONE);
+				const end = new TZDate(`${date} 22:00`, TIMEZONE);
 				return { string: date, start, end };
 			})
 			.filter(isTruthy)
