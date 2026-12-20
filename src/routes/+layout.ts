@@ -1,3 +1,5 @@
+import { fromZonedTime } from 'date-fns-tz';
+import { TIMEZONE } from '$lib/dates';
 import termine from '../../termine.txt?raw';
 export const prerender = true;
 function isTruthy<T>(value?: T | undefined | null | false | ''): value is T {
@@ -10,11 +12,9 @@ export const load = () => {
 			.map((date) => date.trim())
 			.filter(isTruthy)
 			.map((date) => {
-				const start = new Date(date);
+				const start = fromZonedTime(`${date}T19:00:00`, TIMEZONE);
 				if (isNaN(start.valueOf())) return undefined;
-				start.setHours(19);
-				const end = new Date(date);
-				end.setHours(22);
+				const end = fromZonedTime(`${date}T22:00:00`, TIMEZONE);
 				return { string: date, start, end };
 			})
 			.filter(isTruthy)
