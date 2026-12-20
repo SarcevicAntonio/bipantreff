@@ -37,7 +37,7 @@
 	<section>
 		<h2>Bestätigte Termine</h2>
 
-		{#each data.dates.slice(0, DATES_ABOVE_FOLD) as date}
+		{#each data.dates.slice(0, DATES_ABOVE_FOLD) as date (date.string)}
 			<DateArticle {date} />
 		{:else}
 			leider keine termine gefunden 😥
@@ -46,7 +46,7 @@
 		{#if more_dates.length}
 			<details>
 				<summary>Weitere Termine</summary>
-				{#each more_dates as date}
+				{#each more_dates as date (date.string)}
 					<DateArticle {date} />
 				{/each}
 				<GetAllDates dates={data.dates} />
